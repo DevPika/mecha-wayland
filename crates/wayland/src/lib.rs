@@ -69,6 +69,7 @@ pub mod fake;
 
 pub mod display;
 pub mod generated;
+pub mod input_devices;
 pub mod output_power;
 pub mod outputs;
 pub mod wire;
@@ -629,6 +630,9 @@ pub mod prelude {
         WlCallback, WlCallbackEvent, WlDisplay, WlDisplayEvent, WlRegistry, WlRegistryEvent,
     };
     pub use crate::generated::*;
+    pub use crate::input_devices::{
+        InputDevice, InputDevices, InputDevicesChanged, InputDevicesModule,
+    };
     pub use crate::output_power::{
         OutputPower, OutputPowerChanged, OutputPowerModule, set_output_power,
     };
