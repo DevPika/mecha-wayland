@@ -120,11 +120,6 @@ fn on_manager(app: &mut App, e: &MxInputDeviceManagerV1Event) {
         }),
         MxInputDeviceManagerV1Event::Done { .. } => {
             devices.synced = true;
-            eprintln!(
-                "[input-devices] {} attached at start, keyboard: {}",
-                devices.devices.len(),
-                devices.has_keyboard()
-            );
             app.signal(InputDevicesChanged);
         }
     }
@@ -173,10 +168,7 @@ fn on_device(app: &mut App, e: &MxInputDeviceV1Event) {
                     .map(|i| devices.devices.remove(i));
                 input_device.destroy(&mut wl);
                 match gone {
-                    Some(d) => {
-                        eprintln!("[input-devices] {:?} detached: {}", d.kind, d.name);
-                        true
-                    }
+                    Some(_d) => true,
                     None => false,
                 }
             }
@@ -201,13 +193,6 @@ fn commit(devices: &mut InputDevices, handle: MxInputDeviceV1) -> bool {
     let Some(kind) = p.kind else {
         return false;
     };
-    let usb_id = p
-        .usb_id
-        .map_or_else(String::new, |(v, d)| format!(" {v:04x}:{d:04x}"));
-    eprintln!(
-        "[input-devices] {kind:?} attached: {}{usb_id} ({:?})",
-        p.name, p.bus
-    );
     devices.devices.push(InputDevice {
         handle,
         kind,
