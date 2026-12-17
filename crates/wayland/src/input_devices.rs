@@ -1,9 +1,12 @@
 //! The external input devices attached, through `mx_input_device_manager_v1`,
 //! once [`InputDevicesModule`] is installed.
 //!
-//! - The compositor lists only external devices (USB or Bluetooth) of the
-//!   kinds it knows: keyboards with typing keys, for now. Built-in buttons
-//!   and virtual keyboards are never listed.
+//! - The compositor lists external devices (USB or Bluetooth) of the kinds
+//!   it knows, keyboards for now, as soon as they are attached: one entry
+//!   per physical device. Built-in buttons and virtual keyboards are never
+//!   listed.
+//! - Mouse receivers and remotes often declare a whole keyboard's keys and
+//!   are listed as keyboards too; telling them apart is the app's to do.
 //! - [`InputDevices`] holds what is attached; [`InputDevicesChanged`] is
 //!   signalled when a device comes or goes, and once the initial list is
 //!   complete ([`InputDevices::is_synced`]).
@@ -70,7 +73,8 @@ impl InputDevices {
         self.devices.iter()
     }
 
-    /// Some physical keyboard is attached.
+    /// Some keyboard is attached: possibly a receiver that only declares
+    /// keyboard keys.
     pub fn has_keyboard(&self) -> bool {
         self.devices
             .iter()

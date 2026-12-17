@@ -12,7 +12,7 @@ fn main() -> std::process::ExitCode {
         .system(|app, _: &InputDevicesChanged| {
             let devices = app.resource::<InputDevices>();
             println!(
-                "{} device(s), physical keyboard: {}",
+                "{} device(s), keyboard: {}",
                 devices.iter().count(),
                 devices.has_keyboard()
             );
